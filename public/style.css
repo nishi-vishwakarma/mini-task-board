@@ -42,6 +42,12 @@ button {
 }
 button:hover { background: #1e7e34; }
 
+.add-button { background: #28a745; }
+.add-button:hover { background: #1e7e34; }
+
+#clear-finished { background: #6c757d; }
+#clear-finished:hover { background: #5a6268; }
+
 .message { min-height: 1.2em; color: #c0392b; font-size: 0.9rem; }
 
 ul { list-style: none; margin: 0; padding: 0; }
