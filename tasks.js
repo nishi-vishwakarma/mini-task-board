@@ -27,6 +27,11 @@ function createStore(initial = []) {
       tasks = tasks.filter((t) => t.id !== id);
       return tasks.length < before;
     },
+    clearFinished() {
+      const before = tasks.length;
+      tasks = tasks.filter((t) => !t.done);
+      return before - tasks.length;
+    },
   };
 }
 

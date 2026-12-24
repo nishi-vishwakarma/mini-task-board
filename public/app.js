@@ -1,6 +1,7 @@
 // Page logic. API addresses have no leading slash, so they work inside a preview at a sub-address.
 const list = document.getElementById('tasks');
 const form = document.getElementById('add-form');
+const clearButton = document.getElementById('clear-finished');
 const input = document.getElementById('title');
 const message = document.getElementById('message');
 const summary = document.getElementById('summary');
@@ -65,6 +66,16 @@ form.addEventListener('submit', async (event) => {
   try {
     await call('api/tasks', { method: 'POST', body: JSON.stringify({ title: input.value }) });
     input.value = '';
+    await load();
+  } catch (err) {
+    message.textContent = err.message;
+  }
+});
+
+clearButton.addEventListener('click', async () => {
+  message.textContent = '';
+  try {
+    await call('api/tasks/clear', { method: 'POST' });
     await load();
   } catch (err) {
     message.textContent = err.message;

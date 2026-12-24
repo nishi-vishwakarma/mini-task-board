@@ -37,6 +37,9 @@ function readBody(req) {
 }
 
 async function handleApi(req, res, url) {
+  if (req.method === 'POST' && url.pathname === '/api/tasks/clear') {
+    return sendJson(res, 200, { cleared: store.clearFinished() });
+  }
   const match = url.pathname.match(/^\/api\/tasks(?:\/(\d+))?$/);
   if (!match) return sendJson(res, 404, { error: 'Not found' });
   const id = match[1] ? Number(match[1]) : null;
